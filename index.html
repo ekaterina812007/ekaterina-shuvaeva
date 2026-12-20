@@ -26,8 +26,10 @@ header+section{margin-top:12pt}
  header .goal{grid-column:1/-1;grid-row:2;margin:8px 0 1px}
  header .work-format{grid-column:1/-1;grid-row:3;margin:0}
 }
+
+.pdf-save-hint{flex:0 0 100%;text-align:right;color:#555;font-size:12px;margin:0}.pdf-save-hint[hidden]{display:none}
 </style></head><body><main>
-<nav class="actions" aria-label="Скачать резюме"><a class="download" id="download-pdf" download="Шуваева_Екатерина_Карьерный_консультант.pdf" href="./%D0%A8%D1%83%D0%B2%D0%B0%D0%B5%D0%B2%D0%B0_%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B0_%D0%9A%D0%B0%D1%80%D1%8C%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D0%BD%D1%82.pdf">Скачать PDF</a><a class="open-pdf" href="./%D0%A8%D1%83%D0%B2%D0%B0%D0%B5%D0%B2%D0%B0_%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B0_%D0%9A%D0%B0%D1%80%D1%8C%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D0%BD%D1%82.pdf" target="_blank" rel="noopener">Открыть PDF</a></nav>
+<nav class="actions" aria-label="Скачать резюме"><a class="download" id="download-pdf" download="Шуваева_Екатерина_Карьерный_консультант.pdf" href="./%D0%A8%D1%83%D0%B2%D0%B0%D0%B5%D0%B2%D0%B0_%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B0_%D0%9A%D0%B0%D1%80%D1%8C%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D0%BD%D1%82.pdf">Скачать PDF</a><a class="open-pdf" href="./%D0%A8%D1%83%D0%B2%D0%B0%D0%B5%D0%B2%D0%B0_%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B0_%D0%9A%D0%B0%D1%80%D1%8C%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D0%BD%D1%82.pdf" target="_self">Открыть PDF</a><p class="pdf-save-hint" id="pdf-save-hint" hidden>На iPhone: «Поделиться» → «Сохранить в Файлы».</p></nav>
 <header><div class="identity"><div class="identity-details"><h1>Шуваева Екатерина</h1>
 <p>Москва и Мытищи</p>
 <div class="contacts"><p>Телефон: <a id="contact-phone" href="tel:+79684078133">89684078133</a></p>
@@ -170,4 +172,41 @@ header+section{margin-top:12pt}
   window.addEventListener('load', schedule);
   fitPortrait();
 })();
-</script></body></html>
+</script>
+<script>
+(() => {
+  const download = document.getElementById('download-pdf');
+  const hint = document.getElementById('pdf-save-hint');
+  const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!appleMobile) return;
+  hint.hidden = false;
+  // A direct same-origin link remains available when the browser cannot share files.
+  // Preload the small PDF before the tap so navigator.share runs with a user gesture.
+  if (!navigator.share || !navigator.canShare || typeof File === 'undefined') return;
+  let pdfFile = null;
+  fetch(download.href, {credentials: 'same-origin'})
+    .then(response => {
+      if (!response.ok) throw new Error('PDF is not available');
+      return response.blob();
+    })
+    .then(blob => {
+      const file = new File([blob], download.download, {type: 'application/pdf'});
+      if (navigator.canShare({files:[file]})) pdfFile = file;
+    })
+    .catch(() => {});
+  download.addEventListener('click', event => {
+    if (!pdfFile || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!navigator.canShare({files:[pdfFile]})) return;
+    event.preventDefault();
+    try {
+      navigator.share({files:[pdfFile]}).catch(error => {
+        if (error.name !== 'AbortError') window.location.assign(download.href);
+      });
+    } catch (error) {
+      if (error.name !== 'AbortError') window.location.assign(download.href);
+    }
+  });
+})();
+</script>
+</body></html>
