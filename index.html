@@ -15,8 +15,8 @@ header+section{margin-top:12pt}
 @media print{header{--portrait-size:3.8cm;gap:12px;padding:0}}
 
 /* Keep the WhatsApp link visibly interactive; contact links remain without underlining. */
-.contacts #contact-whatsapp{color:#0076b9;text-decoration:none}
-@media print{.contacts #contact-whatsapp{color:#0076b9!important;text-decoration:none!important}}
+.contacts a[href]{color:#0076b9;text-decoration:none}
+@media print{.contacts a[href]{color:#0076b9!important;text-decoration:none!important}}
 /* Mobile: the goal and work format span both columns beneath the identity and photo. */
 @media screen and (max-width:700px){
  header{row-gap:0;align-items:start}
@@ -32,8 +32,8 @@ header+section{margin-top:12pt}
 <nav class="actions" aria-label="Скачать резюме"><a class="download" id="download-pdf" download="Шуваева_Екатерина_Карьерный_консультант.pdf" href="./%D0%A8%D1%83%D0%B2%D0%B0%D0%B5%D0%B2%D0%B0_%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B0_%D0%9A%D0%B0%D1%80%D1%8C%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D0%BD%D1%82.pdf">Скачать PDF</a><a class="open-pdf" href="./%D0%A8%D1%83%D0%B2%D0%B0%D0%B5%D0%B2%D0%B0_%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B0_%D0%9A%D0%B0%D1%80%D1%8C%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D0%BD%D1%82.pdf" target="_self">Открыть PDF</a><p class="pdf-save-hint" id="pdf-save-hint" hidden>На iPhone: «Поделиться» → «Сохранить в Файлы».</p></nav>
 <header><div class="identity"><div class="identity-details"><h1>Шуваева Екатерина</h1>
 <p>Москва и Мытищи</p>
-<div class="contacts"><p>Телефон: <a id="contact-phone" href="tel:+79684078133">89684078133</a></p>
-<p>E-mail: <a id="contact-email" href="mailto:shuvaeva2024@yandex.ru">shuvaeva2024@yandex.ru</a></p>
+<div class="contacts"><p><a id="contact-phone" href="tel:+79684078133">89684078133</a></p>
+<p><a id="contact-email" href="mailto:shuvaeva2024@yandex.ru">shuvaeva2024@yandex.ru</a></p>
 <p><a id="contact-whatsapp" href="https://wa.me/79684078133">WhatsApp</a></p></div></div>
 <p class="goal">Цель: <strong>Карьерный коуч-консультант</strong></p>
 <p class="work-format">удалённо / гибрид; полная, частичная или проектная занятость</p></div>
